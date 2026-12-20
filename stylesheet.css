@@ -63,14 +63,42 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+:root {
+  color-scheme: light;
+  --page: #fff;
+  --text: #000;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --highlight: #f0f0f0;
+  --venue: navy;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --page: #15181d;
+  --text: #c4c9d0;
+  --link: #749fbe;
+  --highlight: #24282e;
+  --venue: #90aff0;
+}
+
+:root[data-theme="night"] .highlight {
+  --link: #88aec7;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+}
+
 a {
-  color: #1772d0;
+  color: var(--link);
   text-decoration: none;
 }
 
 a:focus,
 a:hover {
-  color: #f09228;
+  color: var(--link-hover);
   text-decoration: none;
 }
 
@@ -104,18 +132,84 @@ h2 {
   font-weight: 700;
 }
 
-.highlights-scroll {
-  max-height: 6.75em;
-  margin-top: 10px;
-  overflow-y: auto;
+.highlights {
+  margin: 10px 0 0;
 }
 
-.highlights-scroll ul {
-  margin: 0;
-}
-
-.highlights-scroll li {
+.highlights > li {
   line-height: 1.35em;
+}
+
+.highlights > li:nth-of-type(n+7) {
+  display: none;
+}
+
+.experience-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 4px;
+  padding: 12px 0;
+}
+
+.experience {
+  --logo-width: calc(20cqi - 20px);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.experience > div {
+  text-align: left;
+}
+
+.experience img {
+  flex: none;
+  width: var(--logo-width);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.experience .meta-logo {
+  box-sizing: border-box;
+  background: #fff;
+  object-position: center;
+  /* Match the 122px inset above and below the Apple mark in its 1920px-wide frame. */
+  padding-block: calc(var(--logo-width) * 122 / 1920);
+}
+
+#theme-toggle:not([hidden]) {
+  position: absolute;
+  top: 50%;
+  right: 2.5%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 74px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #8888;
+  border-radius: 16px;
+  background: var(--page);
+  color: var(--text);
+  font: 700 13px 'Lato', Verdana, sans-serif;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  color: var(--link);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  font: 15px/1 sans-serif;
 }
 
 .collab-mobile-row {
@@ -126,7 +220,40 @@ h2 {
   margin-top: 0;
 }
 
+@media (max-width: 389px) {
+  #theme-toggle:not([hidden]) {
+    width: 58px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .theme-icon {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 354px) {
+  #theme-toggle:not([hidden]) {
+    width: 44px;
+    height: 40px;
+    flex-direction: column;
+    gap: 1px;
+    border-radius: 12px;
+  }
+}
+
 @media (max-width: 600px) {
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experience {
+    /* Match the Publications image column and its 10px cell padding. */
+    --logo-width: calc(32cqi - 20px);
+    padding-inline: 10px;
+    gap: 20px;
+  }
+  .experience > div {
+    flex: 1;
+  }
   .collab-desktop {
     display: none;
   }
@@ -138,6 +265,13 @@ h2 {
   }
   .hero-text ul {
     margin-bottom: 0;
+    padding-inline-start: clamp(16px, 100vw - 330px, 40px);
+  }
+  .hero-text li:first-child {
+    /* Use the space below the photo without widening the text column. */
+    margin-inline-end: -25vw;
+    font-family: 'Lato', Helvetica, Arial, sans-serif;
+    letter-spacing: clamp(-0.035em, 2vw - 6.9px, 0px);
   }
   .media-thumb {
     width: 35% !important;
@@ -148,8 +282,8 @@ h2 {
 }
 
 .name {
-  padding-top: 20px;
-  margin: 0;
+  position: relative;
+  margin: 20px 0 0;
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
   font-size: 32px;
 }
@@ -175,8 +309,12 @@ h2 {
   -webkit-transition: opacity .2s ease-in-out;
 }
 
-span.highlight {
-  background-color: #ffffd0;
+.highlight {
+  background-color: var(--highlight);
+}
+
+.venue {
+  color: var(--venue);
 }
 
 .colored-box {

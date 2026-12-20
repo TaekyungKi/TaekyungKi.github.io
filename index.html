@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" data-theme="day">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -7,7 +7,17 @@
 
     <meta name="author" content="Taekyung Ki">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=3">
+    <script>
+      // Restore the saved theme before the first paint.
+      try {
+        if (localStorage.getItem('theme') === 'night') {
+          document.documentElement.dataset.theme = 'night';
+        }
+      } catch {
+        // Storage may be disabled. The button still works for this page.
+      }
+    </script>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=41">
     
   </head>
 
@@ -17,6 +27,10 @@
         <td style="padding:0px">
           <p class="name" style="text-align: center;">
             Taekyung Ki
+            <button type="button" id="theme-toggle" hidden>
+              <span class="theme-icon" aria-hidden="true"></span>
+              <span class="theme-label"></span>
+            </button>
           </p>
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr style="padding:0px">
@@ -24,20 +38,20 @@
                 <p>
                   I am a 2nd-year Ph.D. student at <a href="https://www.kaist.ac.kr/en/">KAIST</a> <a href="https://www.mlai-kaist.com/">MLAI</a> advised by Prof. <a href='http://www.sungjuhwang.com'>Sung Ju Hwang</a>.
                   I completed a research internship at <a href="https://www.apple.com">Apple</a>, working on multimodal diffusion models. I also completed a three-year alternative military service in South Korea as a research scientist working on video generation.
-                  I received my M.S. and B.S. in Mathematics.
+                  I received M.S. and B.S. in Mathematics.
                 </p>
                 <p>I am interested in the following research topics:</p>
                 <ul>
                   <li>Generative world models for robotics and vision</li>
-                  <li>Interaction Models</li>
+                  <li>Interaction models</li>
                   <li>Audio-visual learning</li>
                 </ul>
                 <div class="collab-desktop">
-                  <p>I am <b>open to research collaborations globally</b>! Feel free to reach out to me if you are interested in any related topics.</p>
+                  <p>I am <b>seeking a research internship starting in 2027</b> and <b>open to research collaborations globally</b>! Feel free to reach out to me if you are interested in any related topics.</p>
                   <p style="text-align:center">
                     <a href="mailto:taekyung.ki@kaist.ac.kr">Email</a> &nbsp;/&nbsp;
                     <a href="assets/cv.pdf"> CV </a> &nbsp;/&nbsp;
-                    <a href="https://scholar.google.com/citations?user=BNX2q6IAAAAJ&hl=en">Scholar</a> &nbsp;/&nbsp;
+                    <a href="https://scholar.google.com/citations?user=BNX2q6IAAAAJ&amp;hl=en">Scholar</a> &nbsp;/&nbsp;
                     <a href="https://twitter.com/taekyungki">X</a> &nbsp;/&nbsp;
                     <a href="https://github.com/TaekyungKi">GitHub</a> &nbsp;/&nbsp;
                     <a href="https://huggingface.co/taekyungki">HF</a> &nbsp;/&nbsp;
@@ -46,7 +60,9 @@
                 </div>
               </td>
               <td style="padding:2.6% 2.5% 2.5% 1%;width:24%;max-width:24%;vertical-align:top">
-                <a href="assets/yosemite.png"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 0%;" alt="profile photo" src="assets/yosemite.png" class="hoverZoomLink"></a>
+                <div class="profile-photo">
+                  <a href="assets/yosemite.png"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 0%;" alt="profile photo" src="assets/yosemite.png" class="hoverZoomLink"></a>
+                </div>
               </td>
             </tr>
             <tr class="collab-mobile-row">
@@ -55,7 +71,7 @@
                 <p style="text-align:center">
                   <a href="mailto:taekyung.ki@kaist.ac.kr">Email</a> &nbsp;/&nbsp;
                   <a href="assets/cv.pdf"> CV </a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=BNX2q6IAAAAJ&hl=en">Scholar</a> &nbsp;/&nbsp;
+                  <a href="https://scholar.google.com/citations?user=BNX2q6IAAAAJ&amp;hl=en">Scholar</a> &nbsp;/&nbsp;
                   <a href="https://twitter.com/taekyungki">X</a> &nbsp;/&nbsp;
                   <a href="https://github.com/TaekyungKi">GitHub</a> &nbsp;/&nbsp;
                   <a href="https://huggingface.co/taekyungki">HF</a> &nbsp;/&nbsp;
@@ -68,21 +84,20 @@
               <tr>
               <td style="padding:0px;width:100%;vertical-align:middle">
                 <h2>Highlights</h2>
-                <div class="highlights-scroll">
-                <ul>
+                <!-- Add new entries at the top. Only the first six are shown. -->
+                <ul class="highlights">
                   <li>[<strong>Jun. 2026 - Nov. 2026</strong>] Phd research intern at <a href="https://www.apple.com/eg/">APPLE</a> 
                   <li>[<strong>Aug. 2026</strong>] One paper accepted to <a href="https://2026.emnlp.org/">EMNLP Findings 2026</a>
                   <li>[<strong>Apr. 2026</strong>] One paper accepted to <a href="https://icml.cc/">ICML 2026</a>
                   <li>[<strong>Feb. 2026</strong>] One paper accepted to <a href="https://cvpr.thecvf.com/">CVPR 2026</a>
                   <li>[<strong>Jan. 2026</strong>] One paper accepted to <a href="https://iclr.cc/">ICLR 2026</a>
-                  <li>[<strong>Sep. 2025</strong>] Starting Ph.D. program at <a href='https://gsai.kaist.ac.kr'>KAIST</a></li>
+                  <li>[<strong>Sep. 2025</strong>] Starting Ph.D. at <a href='https://gsai.kaist.ac.kr'>KAIST</a></li>
                   <li>[<strong>Jun. 2025</strong>] One paper accepted to <a href="https://iccv.thecvf.com" target="_blank">ICCV 2025</a></li>
                   <li>[<strong>Mar. 2025</strong>] Joined <a href="https://www.mlai-kaist.com">KAIST MLAI</a> as a researcher
                   <li>[<strong>Jul. 2024</strong>] One paper accepted to <a href="https://eccv2024.ecva.net/Conferences/2024" target="_blank">ECCV 2024</a></li>
                   <li>[<strong>Jul. 2023</strong>] One paper accepted to <a href="https://iccv2023.thecvf.com" target="_blank">ICCV 2023</a></li> 
                   <li>[<strong>Mar. 2022 - Mar. 2025</strong>] Mandatory military service for South Korea</li>
-              </ul>
-                </div>
+                </ul>
               </td>
             </tr>
           </tbody>
@@ -91,36 +106,38 @@
 
 
 <br>
-<table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-  <tbody>
-  <h2>Experiences</h2>
-    <tr>
-      <td class="media-thumb" style="padding:10px; width:20%; vertical-align:middle;">
-        <div style="height:100%; display:flex; align-items:center; justify-content:center;">
-          <img src="assets/experience/apple.jpg" style="max-height:100%; max-width:100%; object-fit:contain;" alt="Apple">
-        </div>
-      </td>
-      <td class="media-info" style="padding:10px; width:80%; vertical-align:middle;">
-        <div style="display:flex; flex-direction:column; justify-content:center; height:100%;">
-          <div>
-            <span class="title"><b> AI/ML Ph.D. Research Intern</b></span>
-            <br> Research on multimodal diffusion models
-            <br> Video Computer Vision (VCV) Team @ <a href="https://www.apple.com">Apple</a>
-            <br> June 15, 2026 - November 30, 2026
-            <br> Sunnyvale, California, USA
-          </div>
-        </div>
-      </td>
-    </tr>
-  </tbody>
-</table>
+<h2>Experiences</h2>
+<div class="experience-grid">
+  <!-- Add new entries here. Two per row on desktop, one per row on mobile. -->
+  <!-- <article class="experience">
+    <img class="meta-logo" src="assets/experience/meta.svg" alt="Meta">
+    <div>
+      <b>Research Scientist Intern</b>
+      <br> Diffusion models for holographics
+      <br> Reality Labs @ <a href="https://www.meta.com/">Meta</a>
+      <br> Sep. 15, 2027 - Nov. 30, 2027
+      <br> Zurich, Switzerland
+    </div>
+  </article> -->
+
+  <article class="experience">
+    <img class="apple-logo" src="assets/experience/apple.jpg" alt="Apple">
+    <div>
+      <b>AI/ML Ph.D. Research Intern</b>
+      <br> Multimodal diffusion models
+      <br> Video Computer Vision (VCV) @ <a href="https://www.apple.com">Apple</a>
+      <br> Jun. 15, 2026 - Nov. 30, 2026
+      <br> Sunnyvale, California, USA
+    </div>
+  </article>
+</div>
 <br>
 
 <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
   <tbody>
   <h2>Publications</h2>
 <p>
-  <span style="background-color: #ffffd0;">Highlighted</span>, &ast;: Equal contribution, &dagger;: Corresponding author
+  <span class="highlight">Highlighted</span>, &ast;: Equal contribution, &dagger;: Corresponding author
 </p>
 
 
@@ -143,7 +160,7 @@
             <strong>Taekyung Ki</strong>,
             <a href="http://www.sungjuhwang.com"> Sung Ju Hwang<sup>&dagger;</sup></a>
             <br>
-            Empirical Methods in Natural Language Processing <strong style="color: navy;"><em>(EMNLP Findings)</em></strong>, 2026
+            Empirical Methods in Natural Language Processing <strong class="venue"><em>(EMNLP Findings)</em></strong>, 2026
             <br>
             <a href="https://arxiv.org/abs/2605.17873">arXiv</a> / 
             <a href="https://github.com/wgcyeo/HINT-SD">Code</a> /
@@ -156,7 +173,7 @@
 
 
 
-  <tr bgcolor="#ffffd0" style="height:160px;">
+  <tr class="highlight" style="height:160px;">
       <td style="padding:10px; width:20%; vertical-align:middle;">
         <div style="height:100%; display:flex; align-items:center; justify-content:center;">
           <img src="assets/publication/pnp.gif" style="max-height:100%; max-width:100%; object-fit:contain;" alt="Demo">
@@ -176,7 +193,7 @@
             <a href="https://jaehong31.github.io"> Jaehong Yoon<sup>&dagger;</sup></a>, 
             <a href="http://www.sungjuhwang.com"> Sung Ju Hwang<sup>&dagger;</sup></a>
             <br>
-            International Conference on Machine Learning <strong style="color: navy;"><em>(ICML)</em></strong>, 2026
+            International Conference on Machine Learning <strong class="venue"><em>(ICML)</em></strong>, 2026
             <br>
             <a href="https://agwmon.github.io/self-refine-video/">Project Page</a> /
             <a href="https://arxiv.org/abs/2601.18577">arXiv</a> / 
@@ -190,7 +207,7 @@
       </td>
     </tr>
 
-    <tr bgcolor="#ffffd0" style="height:160px;">
+    <tr class="highlight" style="height:160px;">
       <td style="padding:10px; width:20%; vertical-align:middle;">
         <div style="height:100%; display:flex; align-items:center; justify-content:center;">
           <img src="assets/publication/avatarforcing.gif" style="max-height:100%; max-width:100%; object-fit:contain;" alt="Demo">
@@ -209,7 +226,7 @@
             <a href="https://jaehong31.github.io"> Jaehong Yoon</a>, 
             <a href="http://www.sungjuhwang.com"> Sung Ju Hwang<sup>&dagger;</sup></a>
             <br>
-            Conference on Computer Vision and Pattern Recognition <strong style="color: navy;"><em>(CVPR)</em></strong>, 2026
+            Conference on Computer Vision and Pattern Recognition <strong class="venue"><em>(CVPR)</em></strong>, 2026
             <br>
             <a href="https://taekyungki.github.io/AvatarForcing/">Project Page</a> /
             <a href="https://arxiv.org/abs/2601.00664">arXiv</a> / 
@@ -245,7 +262,7 @@
             <a href="https://sites.google.com/site/zhelin625/"> Zhe Lin</a>,
             <a href="http://www.sungjuhwang.com"> Sung Ju Hwang<sup>&dagger;</sup></a>
             <br>
-            International Conference on Learning Representations <strong style="color: navy;"><em>(ICLR)</em></strong>, 2026
+            International Conference on Learning Representations <strong class="venue"><em>(ICLR)</em></strong>, 2026
             <br>
             <a href="https://frame-guidance-video.github.io">Project Page</a> /
             <a href="https://arxiv.org/abs/2506.07177">arXiv</a> /
@@ -260,7 +277,7 @@
 
 
 
-    <tr bgcolor="#ffffd0" style="height:160px;">
+    <tr class="highlight" style="height:160px;">
       <td style="padding:10px; width:20%; vertical-align:middle;">
         <div style="height:100%; display:flex; align-items:center; justify-content:center;">
           <img src="assets/publication/float.gif" style="max-height:100%; max-width:100%; object-fit:contain;" alt="Demo">
@@ -277,9 +294,9 @@
             <a href="https://kevinmin95.github.io">Dongchan Min</a>,
             Gyeongsu Chae
             <br>
-            International Conference on Computer Vision <strong style="color: navy;"><em>(ICCV)</em></strong>, 2025
+            International Conference on Computer Vision <strong class="venue"><em>(ICCV)</em></strong>, 2025
             <br>
-            Audio-Visual Generation & Learning Workshop at ICCV <strong style="color: navy;"><em>(AVGen@ICCV)</em></strong>, 2025
+            Audio-Visual Generation & Learning Workshop at ICCV <strong class="venue"><em>(AVGen@ICCV)</em></strong>, 2025
             <br>
             <a href="https://deepbrainai-research.github.io/float/">Project Page</a> /
             <a href="https://arxiv.org/abs/2412.01064">arXiv</a> /
@@ -310,7 +327,7 @@
             <a href="https://kevinmin95.github.io">Dongchan Min</a>,
             Gyeongsu Chae
             <br>
-            European Conference on Computer Vision <strong style="color: navy;"><em>(ECCV)</em></strong>, 2024
+            European Conference on Computer Vision <strong class="venue"><em>(ECCV)</em></strong>, 2024
             <br>
             <a href="https://export3d.github.io">Project Page</a> /
             <a href="https://arxiv.org/abs/2404.00636">arXiv</a> /
@@ -339,7 +356,7 @@
             <strong>Taekyung Ki<sup>&ast;</sup></strong>, 
             <a href="https://kevinmin95.github.io">Dongchan Min<sup>&ast;</sup></a>
             <br>
-            International Conference on Computer Vision <strong style="color: navy;"><em>(ICCV)</em></strong>, 2023
+            International Conference on Computer Vision <strong class="venue"><em>(ICCV)</em></strong>, 2023
             <br>
             <a href="https://stylelipsync.github.io">Project Page</a> /
             <a href="https://arxiv.org/abs/2305.00521">arXiv</a> /
@@ -372,7 +389,7 @@
             <strong>Taekyung Ki</strong>, 
             <a href="http://wavelets.yonsei.ac.kr/~wavelets/index.html">Youngmi Hur<sup>&dagger;</sup></a>
             <br>
-            IEEE Data Compression Conference <strong style="color: navy;"><em>(DCC)</em></strong>, 2021
+            IEEE Data Compression Conference <strong class="venue"><em>(DCC)</em></strong>, 2021
             <br>
             <a href="https://arxiv.org/abs/2101.02321">Paper</a>
             /
@@ -387,11 +404,9 @@
 </table>
 <br>
 
-<table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tbody>
+      <h2>Talks</h2>
       <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
         <tbody>
-        <h2>Talks</h2>
           <tr>
             <td class="media-thumb" style="padding:10px; width:20%; vertical-align:middle;">
               <div style="height:100%; display:flex; align-items:center; justify-content:center;">
@@ -442,15 +457,12 @@
 </tbody>
 </table>
 
-    </tbody>
-  </table>
-
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:0px">
                 <br>
-                <p style="text-align:center;font-size:small;">
-                  Lastly updated in December 10, 2026. This page is based on Jon Barron's <a href="https://github.com/jonbarron/jonbarron_website">website template</a>.
+                <p style="text-align:right;font-size:small;">
+                  Lastly updated in December 21, 2026. This page is based on Jon Barron's <a href="https://github.com/jonbarron/jonbarron_website">website</a>.
                 </p>
                 <br>
               </td>
@@ -458,6 +470,30 @@
           </tbody></table>
         </td>
       </tr>
-    </table>
+    </tbody></table>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+
+      function updateThemeButton() {
+        const night = root.dataset.theme === 'night';
+        toggle.querySelector('.theme-icon').textContent = night ? '☼' : '☾';
+        toggle.querySelector('.theme-label').textContent = night ? 'Day' : 'Night';
+        toggle.title = night ? 'Switch to day mode' : 'Switch to night mode';
+        toggle.setAttribute('aria-label', toggle.title);
+      }
+
+      toggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+        updateThemeButton();
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {
+          // Keep the selected theme even when the browser blocks storage.
+        }
+      });
+      updateThemeButton();
+      toggle.hidden = false;
+    </script>
   </body>
 </html>
